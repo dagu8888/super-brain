@@ -1,0 +1,25 @@
+name: douyin_video_link_reading
+title: Douyin Video Link Reading
+description: Read, parse and assess a Douyin or TikTok video link the user sends through the installed no-login extractor first, never asking the user to log in, scan or authorize an account.
+category: Media
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:bdf49559-a263-44c8-986e-ae77c6d8822e
+  - message:assistant-msg-01a274c6-dabd-7d00-8623-68c462e949be
+  - message:b80d81eb-0615-4dbe-8519-a81434c42ec6
+  - message:d3d007aa-e572-4889-babf-0633e0ccdab9
+  - message:assistant-msg-01a274ca-0ba5-7c80-8a69-c4833ffd86d1
+  - message:assistant-msg-01a29823-2884-7086-a8db-239c564ba4e2
+  - message:d8b35dbb-e3ce-4f8d-b87f-a50996e99c89
+  - message:e03ff4ec-28a2-4d63-8e7a-69cc30ff33f7
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 30 days after this revision, every Douyin video link goes through the installed no-login extractor first, no reply asks or suggests the user log in, scan or authorize an account to read a sent link, an empty transcript triggers a frame check, and a degraded browser read is offered as a choice rather than started by default while the full-text route is being repaired.
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-12-14 the user sent a Douyin video link in message:bdf49559-a263-44c8-986e-ae77c6d8822e and the assistant dispatched a browser task within a minute in message:assistant-msg-01a274c6-dabd-7d00-8623-68c462e949be without checking the existing douyin_open_cli skill. The user corrected this twice, asking whether a skill already existed in message:b80d81eb-0615-4dbe-8519-a81434c42ec6 and telling the assistant to search GitHub itself when a tool is missing in message:d3d007aa-e572-4889-babf-0633e0ccdab9. The browser route then produced a degraded read with a login modal occluding the center of the video and muted audio, so the prompt, the spoken claim and the audio could not be verified. I read douyin_open_cli, whose description frames it as an account operations entry point and whose body never mentions reading a sent video link, claude_video_watch, which is not installed, and no_login_link_reading, which gives the general visitor-first order but no Douyin specific routing, authorization check or GitHub fallback. The existing Douyin skill is unmanaged and stays unchanged, so this managed skill supplies the missing link-reading route and points back to it. Revised 2026-12-22 after the 2026-12-21 repeat in weaker form: the assistant suggested a future QR scan to read a sent link and the user corrected it bluntly, then chose waiting for the newly installed no-login extractor over a degraded browser read for the next link, and a later text-card video returned an empty transcript whose content lived in burned-in frames. The main chat had already added the extractor route and the never-ask rule at the top of the skill, but the older middle sections still told later sessions to check CLI authorization, report a scan as the user action, and present the CLI route as a choice, so this revision removes that contradiction instead of leaving the override to be inferred.'
+  review_after: '2027-01-21T10:46:00+08:00'
+  reviewed_at: '2026-12-22T10:46:00+08:00'

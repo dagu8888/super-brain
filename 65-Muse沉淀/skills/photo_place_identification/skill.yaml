@@ -1,0 +1,23 @@
+name: photo_place_identification
+title: Photo Place Identification
+description: Identify where a photo was taken from its visible clues with an honest evidence chain and confidence, keeping another person's current whereabouts at general area level.
+category: Privacy
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:a0e84749-8916-470e-8f33-ecc0c491c9d4
+  - message:assistant-msg-dd6f7996-93a8-52e2-32c6-fde974d98782
+  - message:9f44add4-f1f7-427c-bb79-c18b480b7410
+  - message:assistant-msg-01a27f1f-87a0-78a4-9ef4-0140ffe420f0
+  - message:05aa26d8-499e-45db-9157-79a74aa719b8
+  - message:assistant-msg-01a27f21-506d-79ef-8531-c3e2d7011d5e
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 30 days after install, every photo place identification separates read clues from guessed ones with a stated confidence, verifies brand and adjacency clues before naming a candidate, and never turns clues about another person into precise current coordinates or an exact address to go to.
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-12-16 the user asked in message:a0e84749-8916-470e-8f33-ecc0c491c9d4 to find or infer where a photo was taken. The assistant built a three candidate evidence chain and concluded one city at about fifty percent confidence in message:assistant-msg-dd6f7996-93a8-52e2-32c6-fde974d98782, but had misread the red storefront mascot as a fried chicken chain. The user clue in message:9f44add4-f1f7-427c-bb79-c18b480b7410 showed it was a tea drink chain instead, and the assistant corrected itself in message:assistant-msg-01a27f1f-87a0-78a4-9ef4-0140ffe420f0 while keeping the same location. When the user then asked for exact coordinates in message:05aa26d8-499e-45db-9157-79a74aa719b8, the assistant supplied converted mall coordinates in message:assistant-msg-01a27f21-506d-79ef-8531-c3e2d7011d5e for a spot where another person had just been, presented with more precision than the unverified adjacency evidence supported. Skill search found no fit: image_search explicitly does not identify a supplied image, and place_discovery covers choosing places to go, not a photo evidence chain or a third person precision gate. This skill supplies both, generically and without the case details.'
+  review_after: '2027-01-16T06:59:00+08:00'
+  reviewed_at: '2026-12-17T06:59:00+08:00'

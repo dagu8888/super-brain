@@ -1,0 +1,23 @@
+name: xianyu_shop_operations
+title: Xianyu Shop Operations
+description: Operate the user's Xianyu shop safely by pacing listing actions, protecting the personal account from review, and delivering paid digital orders.
+category: Shopping
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:1102d0ab-d945-4e31-895e-0cf202038da0
+  - message:assistant-msg-efd90b06-5c58-4ae9-9327-09b6ce7df8fb
+  - message:6476551e-a714-4d2e-a929-af25a5f4fefe
+  - message:assistant-msg-9b34a163-dbb9-4e0a-a641-97872a37fbc9
+  - message:d09ffdf4-dba7-4b88-bc73-360951b6eac1
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 30 days after install, Xianyu shop contacts complete without a new review or risk-control stop, with at most 1 to 2 listing actions per day and a read-only listing check first, and no repeat of same-day login plus publish plus delete plus republish density.
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-11-20 the shop review was triggered after login plus 4 research passes plus 2 publishes plus 2 deletes plus 2 republishes plus edit attempts in under an hour on a long-dormant personal account, and the user ordered a full stop. The pace rule and anti-detection discipline exist only in MEMORY.md and chat. I read opportunity_radar, which covers sourcing and the edu-mailbox compliance verdict but holds no Xianyu pace or anti-detection rule, and skill_search found no Xianyu shop skill, so a new managed skill is the fix rather than an update to an unmanaged file. The other two candidate findings were checked and rejected: no_login_link_reading already contains the visitor-first order and the Grok Bot fallback, and oral-video-pipeline already contains the complete-delivery rule and the web-coding default.'
+  review_after: 2027-01-20T23:50:00+08:00
+  reviewed_at: 2026-12-21T07:50:00+08:00
+  run_id: sirun_28a41ceecff4402a83ec68d2975f22f1

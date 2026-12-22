@@ -1,0 +1,26 @@
+name: service_account_setup
+title: Service Account and API Key Setup
+description: Register a new account on a service website, create its API key and prove the setup works, handling password entry, verification codes and user handoffs without stalling.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:6dcb6221-a2ee-469f-aa41-ffd56223e41b
+  - message:6089c7c6-3212-4043-8d30-583974090c86
+  - message:8849c7c4-3478-4cda-af63-76e276c6851f
+  - a32359f4-a98b-48f9-bc6f-4b860dc327c1
+  - 01a26785-4ece-796d-8578-91ac38dc0322
+  - runtime-child:6d3f0d18-94b4-5b69-a8e6-d06976dfe20e
+  - runtime-child:9883abdd-85d6-5526-bc20-ec01c374e7c7
+  - runtime-child:bd7fc1f5-3204-58d5-a048-e1184e55534e
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 30 days after install, every account registration or API key setup chain reaches a proven completion or one named user-only blocker, with no dropped continuation after a user credential step, no password collected before its entry route was decided, and no more than one retry of the same failed login route.
+    window_days: 30
+  needs_review: false
+  rationale: 'The main failure in this window was a four step account setup chain ordered in message:6dcb6221-a2ee-469f-aa41-ffd56223e41b (register, create key, prove with a real test, open a side chat). The mailbox step completed and the user supplied the password step (message:6089c7c6-3212-4043-8d30-583974090c86, message:8849c7c4-3478-4cda-af63-76e276c6851f), but the promised continuation was dropped for hours, the saved password then could not be filled into the new site, and a second login attempt timed out with registration still unconfirmed and no key or test proof. The failure records match that shape: two subagent aborts for browser task owner changed (a32359f4-a98b-48f9-bc6f-4b860dc327c1, 01a26785-4ece-796d-8578-91ac38dc0322) and three failed login.advance calls (runtime-child:6d3f0d18-94b4-5b69-a8e6-d06976dfe20e, runtime-child:9883abdd-85d6-5526-bc20-ec01c374e7c7, runtime-child:bd7fc1f5-3204-58d5-a048-e1184e55534e). I read the closest existing skill, custom_connector_setup, which covers requesting an API key through the secure connection flow and verifying the first real call, but it treats website sign in as a browser task and says nothing about registering the account first, deciding the password entry route before collecting it, keeping one browser owner through login, or resuming immediately after a user credential step. Connector search found no connector for this service. The new skill fills exactly that gap generically, with no service specifics or secrets, and defers the key itself to custom_connector_setup. Other candidates were checked and rejected: the repeated handoff suppression rollups are system objective cadence, the Weibo cron failures need a login only the user can supply and the job was already paused, the single vague model disambiguation miss is already captured in the alignment prior, and the two managed skills are either still inside their measurement window (xianyu_shop_operations until 2026-12-20) or showed no failure in this window (avatar_profile_images, with the profile-image schedule succeeding).'
+  review_after: 2027-01-11T10:47:34.476864+00:00
+  reviewed_at: 2026-12-12T10:47:34.476864+00:00
+  run_id: sirun_fa4a4c5a0da84abfaeaba51a9d13f683

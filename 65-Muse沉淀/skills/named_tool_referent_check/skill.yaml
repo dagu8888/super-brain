@@ -1,0 +1,22 @@
+name: named_tool_referent_check
+title: Named Tool Referent Check
+description: Verify which project, model or feature a bare or newly trending name refers to, hunting the candidates yourself before installing, deploying or recommending it.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:881a9777-009e-4f45-a8d9-697631e5740f
+  - message:assistant-msg-01a27db4-b97f-7fc2-857e-0928afe21917
+  - message:f0e959dc-2df9-4229-9408-60d53dee685a
+  - message:assistant-msg-01a27db5-d21f-7312-ac85-bf577776144a
+  - message:assistant-msg-2873519b-7fd6-705d-2da6-852ae8a4d7a1
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 30 days after install, every bare named tool, model or latest feature request is split into candidates and the referent is confirmed from searched evidence before anything is installed or deployed, with no wrong referent deployment and no request that the user supply the link Muse could find.
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-12-16 the user asked in message:881a9777-009e-4f45-a8d9-697631e5740f to locally deploy the GitHub project named Skydive, and the assistant deployed the long established network topology tool of that name and reported it done in message:assistant-msg-01a27db4-b97f-7fc2-857e-0928afe21917. The user corrected the referent in message:f0e959dc-2df9-4229-9408-60d53dee685a, meaning the community replica of a just released computer control feature. The assistant then owned the miss but pushed the link hunt back to the user in message:assistant-msg-01a27db5-d21f-7312-ac85-bf577776144a, and only that evening delivered a self searched shortlist in message:assistant-msg-2873519b-7fd6-705d-2da6-852ae8a4d7a1, excluding the popular candidate on platform grounds and confirming the wrong tool was stopped. Skill search found no method for this: hot_ai_repos_index is a dated project index that says to verify before adopting but gives no referent splitting or candidate hunt, and browser_use_webui covers one named project only. The same failure shape had already appeared once with a vague latest model bundle, so this second instance makes it a pattern worth a managed skill.'
+  review_after: '2027-01-16T06:59:00+08:00'
+  reviewed_at: '2026-12-17T06:59:00+08:00'
